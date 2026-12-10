@@ -317,21 +317,17 @@ async function payNow() {
         "FULIZA_" + Date.now();
 
     try {
-        const response = await fetch(
-    `${BACKEND}/v1/payments/stk-push`,
-    {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            phone: phone,
-            amount: amount,
-            balanceType: "wallet"
-        })
-    }
-);
-
+        const response = await fetch(`${BACKEND}/api/stk-push`, {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        phone: phone,
+        amount: amount,
+        balanceType: "wallet"
+    })
+});
         const data = await response.json();
 
         console.log("STK Push response:", data);
@@ -419,19 +415,15 @@ async function checkPaymentStatus(
     reference
 ) {
     try {
-        const response = await fetch(
-    `${BACKEND}/v1/payments/check-status`,
-    {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            checkout_request_id: checkoutId
-        })
-    }
-);
-
+        const response = await fetch(`${BACKEND}/api/check-status`, {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        checkout_request_id: checkoutId
+    })
+});
         const data = await response.json();
 
         console.log("Payment status response:", data);
