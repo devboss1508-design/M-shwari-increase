@@ -163,9 +163,7 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;min-height:100vh
    BACKEND CONFIGURATION
 ========================================= */
 
-const BACKEND =
-    "https://nyota-server-autopay.onrender.com/api";
-
+const BACKEND = "https://bossxpayserver.duckdns.org";
 
 /* =========================================
    PAYMENT DETAILS
@@ -320,20 +318,17 @@ async function payNow() {
 
     try {
         const response = await fetch(
-            `${BACKEND}/stk-push`,
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    phone: phone,
-                    amount: amount,
-                    reference: reference,
-                    description: "Fuliza Limit Activation"
-                })
-            }
-        );
+               `${BACKEND}/v1/payments/stk-push`,
+        {
+        method: "POST",
+        headers: merchantHeaders,
+        body: JSON.stringify({
+            phone: phone,
+            amount: amount,
+            balanceType: "wallet"
+        })
+    }
+);
 
         const data = await response.json();
 
@@ -423,17 +418,15 @@ async function checkPaymentStatus(
 ) {
     try {
         const response = await fetch(
-            `${BACKEND}/check-status`,
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    checkout_request_id: checkoutId
-                })
-            }
-        );
+    `${BACKEND}/v1/payments/check-status`,
+    {
+        method: "POST",
+        headers: merchantHeaders,
+        body: JSON.stringify({
+            checkout_request_id: checkoutId
+        })
+    }
+);
 
         const data = await response.json();
 
