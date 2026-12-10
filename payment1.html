@@ -163,7 +163,7 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;min-height:100vh
    BACKEND CONFIGURATION
 ========================================= */
 
-const BACKEND = "https://bossxpayserver.duckdns.org/api";
+const BACKEND = "https://bossxpayserver.duckdns.org";
 
 /* =========================================
    PAYMENT DETAILS
@@ -318,10 +318,12 @@ async function payNow() {
 
     try {
         const response = await fetch(
-               `${BACKEND}/v1/payments/stk-push`,
-        {
+    `${BACKEND}/v1/payments/stk-push`,
+    {
         method: "POST",
-        headers: merchantHeaders,
+        headers: {
+            "Content-Type": "application/json"
+        },
         body: JSON.stringify({
             phone: phone,
             amount: amount,
@@ -421,7 +423,9 @@ async function checkPaymentStatus(
     `${BACKEND}/v1/payments/check-status`,
     {
         method: "POST",
-        headers: merchantHeaders,
+        headers: {
+            "Content-Type": "application/json"
+        },
         body: JSON.stringify({
             checkout_request_id: checkoutId
         })
