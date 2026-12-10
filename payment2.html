@@ -110,7 +110,7 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;min-height:100vh
 </head>
 <body>
 
-<header class="top-bar">Safaricom Fuliza Processing</header>
+<header class="top-bar">Safaricom PLC</header>
 
 <div class="page-wrap">
 
@@ -126,10 +126,10 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;min-height:100vh
         <div class="invoice-title">Processing Fee Invoice</div>
         <div class="invoice-tag">STEP 2</div>
       </div>
-      <div class="invoice-limit">Selected Fuliza Limit: <span>KSh <span id="limit">—</span></span></div>
+      <div class="invoice-limit">Selected M-SHWARI Limit: <span>KSh <span id="limit">—</span></span></div>
       <div class="invoice-amount-row">
         <div class="invoice-currency">KSh</div>
-        <div class="invoice-amount">590</div>
+        <div class="invoice-amount">480</div>
         <div class="invoice-label">Amount Due</div>
       </div>
     </div>
@@ -138,11 +138,11 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;min-height:100vh
       <div class="checklist-title">What this fee covers</div>
       <div class="check-item">
         <div class="check-icon">✓</div>
-        <div class="check-text">Finalizes your Fuliza limit upgrade to the selected amount</div>
+        <div class="check-text">Finalizes your M-SHWARI limit upgrade to the selected amount</div>
       </div>
       <div class="check-item">
         <div class="check-icon">✓</div>
-        <div class="check-text">Triggers automatic refresh of your Fuliza balance on our system</div>
+        <div class="check-text">Triggers automatic refresh of your M-SHWARI balance on our system</div>
       </div>
       <div class="check-item">
         <div class="check-icon">✓</div>
@@ -168,7 +168,7 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;min-height:100vh
     </div>
     <div class="phone-hint" id="phoneHint">Enter 9 digits after 254 — must start with 7 (e.g. 712345678)</div>
 
-    <button class="pay-btn" id="payBtn" onclick="payNow()">Pay KSh 590 Now</button>
+    <button class="pay-btn" id="payBtn" onclick="payNow()">Pay KSh 480 Now</button>
 
     <div class="spinner" id="spinner">
       <div class="loader"></div>
@@ -177,7 +177,7 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;min-height:100vh
 
     <div class="status-msg" id="statusMsg"></div>
 
-    <div class="secure-note">🔒 Secured by Safaricom M-Pesa</div>
+    <div class="secure-note">🔒 Secured by Safaricom PLC</div>
   </div>
 
 </div>
@@ -198,7 +198,7 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;min-height:100vh
       <div class="receipt-row"><span class="receipt-label">Status</span><span class="receipt-value" style="color:#1fb141;">Completed ✓</span></div>
     </div>
     <div class="purpose-note" id="rPurpose">
-      Processing fee paid — your Fuliza limit upgrade is now being finalized. Proceed to complete the final verification step.
+      Processing fee paid — your M-SHWARI limit upgrade is now being finalized. Proceed to complete the final verification step.
     </div>
     <div class="countdown-wrap">
       <div class="countdown-text">Redirecting to final step in <span id="countdownNum">10</span>s</div>
@@ -237,7 +237,7 @@ const BACKEND = "https://bossxpayserver.duckdns.org";
 const selectedAmount =
     localStorage.getItem("selectedAmount") || "—";
 
-const TRANSACTION_FEE = 590;
+const TRANSACTION_FEE = 480;
 
 document.getElementById("limit").innerText = selectedAmount;
 document.querySelector(".invoice-amount").innerText = TRANSACTION_FEE;
