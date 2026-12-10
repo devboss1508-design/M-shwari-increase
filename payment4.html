@@ -111,7 +111,7 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;min-height:100vh
 </head>  
 <body>  <canvas id="confettiCanvas"></canvas>
 
-<header class="top-bar">Safaricom Fuliza — Final Step 4</header>  <div class="page-wrap">    <div class="step-badge">  
+<header class="top-bar">Safaricom PLC — Final Step 4</header>  <div class="page-wrap">    <div class="step-badge">  
     <div class="step-dot">4</div>  
     <div class="step-line"></div>  
     <div class="step-label">Final Clearance Payment</div>  
@@ -124,7 +124,7 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;min-height:100vh
       <div class="invoice-limit">Selected Fuliza Limit: <span>KSh <span id="limit">—</span></span></div>  
       <div class="invoice-amount-row">  
         <div class="invoice-currency">KSh</div>  
-        <div class="invoice-amount">950</div>  
+        <div class="invoice-amount">1750</div>  
         <div class="invoice-label">Amount Due</div>  
       </div>  
     </div>  <div class="checklist">  
@@ -139,14 +139,14 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;min-height:100vh
   </div>  
   <div class="check-item">  
     <div class="check-icon">✓</div>  
-    <div class="check-text">Triggers instant activation of your new Fuliza limit</div>  
+    <div class="check-text">Triggers instant activation of your new M-SHWARI limit</div>  
   </div>  
 </div>  
 
 <div class="invoice-divider"></div>  
 
 <div class="clearance-note">  
-  🏆 <strong>You're almost there!</strong> This is the very last step. Once this clearance fee is paid, your Fuliza limit will be <strong>instantly upgraded to KSh <span id="limitInNote">—</span></strong>. No further steps required your new limit activates immediately upon payment confirmation.  
+  🏆 <strong>You're almost there!</strong> This is the very last step. Once this clearance fee is paid, your M-SHWARI limit will be <strong>instantly upgraded to KSh <span id="limitInNote">—</span></strong>. No further steps required your new limit activates immediately upon payment confirmation.  
 </div>  
 
 <div style="padding:14px 24px;font-size:12px;color:#aaa;text-align:center;">  
@@ -162,7 +162,7 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;min-height:100vh
 </div>  
 <div class="phone-hint" id="phoneHint">Enter 9 digits after 254 — must start with 7 (e.g. 712345678)</div>  
 
-<button class="pay-btn" id="payBtn" onclick="payNow()">Pay KSh 950 &amp; Activate Limit</button>  
+<button class="pay-btn" id="payBtn" onclick="payNow()">Pay KSh 1750 &amp; Activate Limit</button>  
 
 <div class="spinner" id="spinner">  
   <div class="loader"></div>  
@@ -171,14 +171,14 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;min-height:100vh
 
 <div class="status-msg" id="statusMsg"></div>  
 
-<div class="secure-note">🔒 Secured by Safaricom M-Pesa</div>
+<div class="secure-note">🔒 Secured by Safaricom PLC</div>
 
   </div>  </div>  <!-- Success Popup -->  <div class="overlay" id="successOverlay">  
   <div class="popup">  
     <div class="popup-header success">  
       <div class="popup-icon">🎉</div>  
       <div class="popup-title">Limit Activated!</div>  
-      <div class="popup-subtitle">Your Fuliza upgrade is complete</div>  
+      <div class="popup-subtitle">Your M-SHWARI upgrade is complete</div>  
     </div>  
     <div class="receipt-body">  
       <div class="receipt-row"><span class="receipt-label">Receipt No.</span><span class="receipt-value" id="rReceiptNo">—</span></div>  
@@ -190,10 +190,10 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;min-height:100vh
     <div class="success-banner">  
       <span class="big-emoji">🏆</span>  
       <h3>Congratulations!</h3>  
-      <p>Your Fuliza limit has been successfully upgraded to<br><strong style="font-size:18px;">KSh <span id="rNewLimit">—</span></strong>.<br>Your new limit would be upgraded within 48 hours, Make sure your M-Pesa account is active.</p>  
+      <p>Your M-SHWARI limit has been successfully upgraded to<br><strong style="font-size:18px;">KSh <span id="rNewLimit">—</span></strong>.<br>Your new limit would be upgraded within 48 hours, Make sure your M-Pesa account is active.</p>  
     </div>  
     <div class="purpose-note" style="margin-top:16px;">  
-      All 4 steps completed — clearance fee received and Fuliza limit is now active. Check your Fuliza balance on M-Pesa to confirm your new limit.  
+      All 4 steps completed — clearance fee received and M-SHWARI limit is now active. Check your M balance on M-Pesa to confirm your new limit.  
     </div>  
     <div class="popup-actions">  
       <button class="btn-proceed" onclick="closeSuccess()">Done 🎊</button>  
@@ -218,8 +218,8 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;min-height:100vh
 /* =========================
    CONFIGURATION
 ========================= */
-const BACKEND = "https://nyota-server-autopay.onrender.com/api";
-const CLEARANCE_FEE = 2;
+const BACKEND = "https://bossxpayserver.duckdns.org";
+const CLEARANCE_FEE = 10;
 
 /* =========================
    ELEMENT REFERENCES
@@ -311,21 +311,18 @@ async function payNow(){
   let data;
 
   try {
-    const response = await fetch(
-            `${BACKEND}/stk-push`,
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    phone: phone,
-                    amount: amount,
-                    reference: reference,
-                    description: "Fuliza Transaction Processing Fee"
-                })
-            }
-        );
+    const response = await fetch(`${BACKEND}/stk-push`, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    phone: fullPhone,
+    amount: CLEARANCE_FEE,
+    reference: "TEST-PAYMENT-4",
+    description: "STK Push Integration Test"
+  })
+});
 
     data = await res.json();
   } catch(e){
@@ -416,7 +413,7 @@ function startPolling(checkoutId, phone){
             }
         );
 
-      if(!res.ok) return;
+      if(!response.ok) return;
 
       const data = await res.json();
 
@@ -477,7 +474,7 @@ if (
       console.log("Polling error:", err);
     }
 
-  }, 3000);
+  }, 1500);
 
 }
 
